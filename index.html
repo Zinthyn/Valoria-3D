@@ -4,7 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zinthyn — Valoria Living World V6 HD • 3D RPG Developer Portfolio</title>
-  <meta name="description" content="Explore Zinthyn's living 3D Palia-inspired developer portfolio village powered by 39 custom 3D GLB assets, 7 unique rigged villagers, 6 unique wild animals, 6 RPG quests, dynamic weather, and an open-book Portfolio Tome." />
+  <meta name="description" content="Explore Valoria, an interactive 3D RPG developer portfolio featuring 51 custom 3D GLB assets, 8 unique villagers, 8 unique wild animals, 6 playable quests, 5 live weathers, and an interactive Portfolio Tome." />
+
+  <!-- Open Graph / Link Preview Card -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zinthyn.github.io/Valoria-3D/" />
+  <meta property="og:title" content="Zinthyn — Valoria Living World V6 HD • 3D RPG Developer Portfolio" />
+  <meta property="og:description" content="Explore Valoria, an interactive 3D RPG developer portfolio featuring 51 custom 3D GLB assets, 8 unique villagers, 8 unique wild animals, 6 playable quests, 5 live weathers, and an interactive Portfolio Tome." />
+  <meta property="og:image" content="https://zinthyn.github.io/Valoria-3D/preview.png" />
+
+  <!-- Twitter / X Large Image Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://zinthyn.github.io/Valoria-3D/" />
+  <meta name="twitter:title" content="Zinthyn — Valoria Living World V6 HD • 3D RPG Developer Portfolio" />
+  <meta name="twitter:description" content="Explore Valoria, an interactive 3D RPG developer portfolio featuring 51 custom 3D GLB assets, 8 unique villagers, 8 unique wild animals, 6 playable quests, 5 live weathers, and an interactive Portfolio Tome." />
+  <meta name="twitter:image" content="https://zinthyn.github.io/Valoria-3D/preview.png" />
+
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,7 +34,7 @@
     <div class="loading-content">
       <div class="palia-crest">✦ VALORIA LIVING WORLD V6 HD • 3D RPG DEVELOPER PORTFOLIO ✦</div>
       <h1 class="palia-logo">Zinthyn</h1>
-      <p class="loading-subtitle">HD 4K PBR Lighting • 4x MSAA + SMAA • Rigged Ranger Hero • Zero Clones • 6 RPG Missions</p>
+      <p class="loading-subtitle">HD 4K PBR Lighting • 4x MSAA + SMAA • Custom 3D Cast • Zero Clones • 6 RPG Missions</p>
       <div class="loading-bar-frame">
         <div id="loading-bar-fill" class="loading-bar-fill"></div>
       </div>
@@ -152,8 +167,8 @@
     <!-- Zone Arrival Cinematic Banner -->
     <div id="zone-arrival-banner" class="hidden">
       <div class="arrival-ornament">✦</div>
-      <div class="arrival-title" id="arrival-title">Grand Blacksmith Forge</div>
-      <div class="arrival-sub" id="arrival-sub">West District • Technical Skills &amp; Crafting</div>
+      <div class="arrival-title" id="arrival-title">Grand Workshop &amp; Project Gallery</div>
+      <div class="arrival-sub" id="arrival-sub">North District • Featured Projects &amp; Showcase</div>
     </div>
 
     <!-- Mission Complete / Level-Up Fanfare Banner -->
@@ -169,7 +184,7 @@
     <!-- Bottom-Center 8-Slot Tool Hotbar -->
     <div id="hotbar">
       <div class="hotbar-slots" id="hotbar-slots"></div>
-      <div class="hotbar-tip" id="hotbar-tip">Drag mouse to orbit • Press J for Quests • E to talk, pet animals or collect Flow Relics!</div>
+      <div class="hotbar-tip" id="hotbar-tip">Drag mouse to orbit • Press J for Quests • E to talk, pet animals or open Treasure Chests!</div>
     </div>
 
     <!-- Toast Notifications -->
@@ -179,16 +194,16 @@
   <!-- Photo Mode Exit Pill -->
   <button id="photo-exit-pill" class="hidden">📷 Exit Photo Mode (H)</button>
 
-  <!-- Tish-Style NPC Dialogue HUD -->
+  <!-- NPC Dialogue HUD -->
   <div id="dialogue-overlay" class="hidden">
     <div class="dialogue-top-hint">Press <b>1–4</b> to pick • <b>Esc</b> to step back</div>
     <div class="dialogue-container">
       <div class="dialogue-header-row">
         <div class="npc-nameplate">
-          <span class="npc-badge-icon" id="dlg-npc-icon">🐹</span>
+          <span class="npc-badge-icon" id="dlg-npc-icon">🏡</span>
           <div>
             <div class="npc-name" id="dlg-npc-name">Pip</div>
-            <div class="npc-role" id="dlg-npc-role">Mush-Hamster Plaza Greeter</div>
+            <div class="npc-role" id="dlg-npc-role">Plaza Noticeboard Greeter</div>
           </div>
         </div>
         <div class="friendship-meter" title="Villager Friendship Level">
@@ -243,21 +258,21 @@
       <div class="map-body">
         <div class="map-canvas-wrap">
           <canvas id="map-canvas" width="660" height="460"></canvas>
-          <div class="map-legend">Click any glowing pin to <b>Fast Travel</b> • White arrow = You • Gold dots = 6 Villagers • Mint dots = 6 Wild Animals!</div>
+          <div class="map-legend">Click any glowing pin to <b>Fast Travel</b> • White arrow = You • Gold dots = 8 Villagers • Mint dots = 8 Wild Animals!</div>
         </div>
         <div class="map-sidebar" id="map-locations-list"></div>
       </div>
     </div>
   </div>
 
-  <!-- Jel's 3D Avatar Wardrobe Modal (C) -->
+  <!-- 3D Avatar Wardrobe Modal (C) -->
   <div id="wardrobe-modal" class="palia-modal hidden">
     <div class="parchment-window wardrobe-window">
       <div class="modal-header">
-        <h2>✦ Jel's Tailor Wardrobe — Playable 3D Avatars ✦</h2>
+        <h2>✦ Valoria Tailor Wardrobe — Playable 3D Avatars ✦</h2>
         <button class="modal-close" data-close="wardrobe-modal">✕</button>
       </div>
-      <p class="modal-intro">Play as <b>Zinthyn the Ranger</b> (fully rigged Idle/Walk/Run) or swap live into any of your 7 rigged 3D characters:</p>
+      <p class="modal-intro">Play as <b>Zinthyn (MainMan)</b> or swap live into any of your rigged 3D characters:</p>
       <div id="wardrobe-grid" class="wardrobe-grid"></div>
       <div class="custom-upload-bar">
         <label class="palia-btn-secondary upload-label">
@@ -273,16 +288,16 @@
   <div id="help-modal" class="palia-modal hidden">
     <div class="parchment-window help-window">
       <div class="modal-header">
-        <h2>✦ Valoria V5 Adventurer's Guide ✦</h2>
+        <h2>✦ Valoria V6 HD Adventurer's Guide ✦</h2>
         <button class="modal-close" data-close="help-modal">✕</button>
       </div>
       <div class="help-grid">
         <div><b>WASD / Arrows</b><span>Walk smoothly across all 7 Valoria Village districts</span></div>
         <div><b>Shift</b><span>Sprint (with dynamic camera FOV kick!)</span></div>
-        <div><b>Space / Double-Space</b><span>Jump / Unfurl 3D Palia Glider midair</span></div>
+        <div><b>Space / Double-Space</b><span>Jump / Unfurl 3D Glider midair</span></div>
         <div><b>Mouse Drag / Double-Click</b><span>Orbit camera / Toggle pointer lock</span></div>
         <div><b>Scroll Wheel</b><span>Smooth zoom in / out</span></div>
-        <div><b>E or F</b><span>Speak to Villagers, Pet Wild Animals, or Collect Flow Relics!</span></div>
+        <div><b>E or F</b><span>Speak to Villagers, Pet Wild Animals, or Open Treasure Chests!</span></div>
         <div><b>J</b><span>Open Full RPG Quest &amp; Mission Journal</span></div>
         <div><b>V</b><span>Cycle Weather: Sunny • Breeze • Rain • Snow • Aurora</span></div>
         <div><b>Left Click</b><span>Use Tool (Fishing [3], Bugs [4], Mine Ore [5], Chop [6])</span></div>
