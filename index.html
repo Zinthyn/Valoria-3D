@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zinthyn — Valoria Living World V6 HD • 3D RPG Developer Portfolio</title>
+  <meta name="description" content="Explore Zinthyn's living 3D Palia-inspired developer portfolio village powered by 39 custom 3D GLB assets, 7 unique rigged villagers, 6 unique wild animals, 6 RPG quests, dynamic weather, and an open-book Portfolio Tome." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div id="canvas-container"></div>
+
+  <!-- Welcome / Title Screen Floating Over Live Scenic 3D Village -->
+  <div id="loading-screen">
+    <div class="loading-backdrop"></div>
+    <div class="loading-content">
+      <div class="palia-crest">✦ VALORIA LIVING WORLD V6 HD • 3D RPG DEVELOPER PORTFOLIO ✦</div>
+      <h1 class="palia-logo">Zinthyn</h1>
+      <p class="loading-subtitle">HD 4K PBR Lighting • 4x MSAA + SMAA • Rigged Ranger Hero • Zero Clones • 6 RPG Missions</p>
+      <div class="loading-bar-frame">
+        <div id="loading-bar-fill" class="loading-bar-fill"></div>
+      </div>
+      <div id="loading-status" class="loading-status">Initializing Draco WASM decoder &amp; sculpting Valoria Valley...</div>
+      <div class="title-actions">
+        <button id="enter-world-btn" class="palia-btn-primary hidden">
+          <span class="btn-ornament">✦</span> Enter Valoria Village <span class="btn-ornament">✦</span>
+        </button>
+        <button id="quick-portfolio-title-btn" class="palia-btn-ghost hidden">
+          📖 Open Portfolio Tome Directly
+        </button>
+      </div>
+      <div class="loading-hints">
+        <span><b>WASD</b> Walk</span>
+        <span><b>Shift</b> Sprint</span>
+        <span><b>Double-Space</b> Glider</span>
+        <span><b>E</b> Speak / Pet / Relic</span>
+        <span><b>J</b> Quests</span>
+        <span><b>V</b> Weather</span>
+        <span><b>C</b> Wardrobe</span>
+        <span><b>M</b> Map</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main In-Game HUD -->
+  <div id="hud-root" class="hidden">
+    <!-- Top-Center Compass Strip & Zone Banner -->
+    <div id="compass-bar">
+      <div class="compass-frame">
+        <div id="compass-track" class="compass-track"></div>
+        <div class="compass-caret">▼</div>
+      </div>
+      <div id="zone-banner" class="zone-banner">Valoria Village Plaza</div>
+    </div>
+
+    <!-- Top-Left Player Level/XP Bar, Avatar Chip & Currencies -->
+    <div id="top-left-hud">
+      <div class="focus-panel">
+        <button class="focus-icon" id="hud-avatar-chip" title="Customize Hero &amp; Swap 3D Avatar (C)">⚔️</button>
+        <div class="focus-info">
+          <div class="focus-header">
+            <span><span class="focus-name" id="hud-player-name">Zinthyn</span><span class="level-badge" id="hud-level-badge">Lv. 1</span></span>
+            <span class="focus-val" id="hud-focus-text">0 / 200 XP</span>
+          </div>
+          <div class="focus-bar-bg">
+            <div class="focus-bar-fill" id="hud-focus-fill" style="width: 4%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="currency-row">
+        <div class="currency-pill gold" title="Valoria Gold"><span class="coin-dot">●</span> <span id="hud-gold">1,250</span></div>
+        <div class="currency-pill renown" title="Portfolio Renown"><span class="renown-dot">✦</span> <span id="hud-renown">420</span></div>
+        <div class="currency-pill bag" title="Fish, Ore &amp; Relics Gathered"><span class="bag-dot">◆</span> <span id="hud-materials">0</span></div>
+      </div>
+      <!-- Quick Recruiter / Portfolio Jump Strip -->
+      <div class="portfolio-quick-strip" title="Jump straight to Zinthyn's Portfolio Tome">
+        <span class="pqs-tag">PORTFOLIO</span>
+        <button data-tome="about">About</button>
+        <button data-tome="projects">Projects</button>
+        <button data-tome="skills">Skills</button>
+        <button data-tome="experience">XP</button>
+        <button data-tome="contact">Contact</button>
+      </div>
+    </div>
+
+    <!-- Top-Right Weather, Clock & Action Buttons -->
+    <div id="top-right-hud">
+      <div class="env-controls-row">
+        <button class="weather-widget" id="weather-widget" title="Click or press V to change Weather">
+          <span class="weather-ico" id="weather-icon">☀️</span>
+          <div class="weather-meta">
+            <div class="weather-label" id="weather-name">Sunlit Clear</div>
+            <div class="weather-sub">Press V to change</div>
+          </div>
+        </button>
+
+        <div class="clock-widget" id="clock-widget" title="Click to cycle Time of Day">
+          <div class="clock-dial">
+            <div class="clock-sky-ring"></div>
+            <div class="clock-pointer" id="clock-pointer">☀</div>
+          </div>
+          <div class="clock-meta">
+            <div id="clock-time" class="clock-time">10:30 AM</div>
+            <div id="clock-period" class="clock-period">Sunlit Morning</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <button class="hud-icon-btn" id="btn-open-quests" title="Quest &amp; Mission Journal (J)">📜</button>
+        <button class="hud-icon-btn" id="btn-open-map" title="Fast-Travel Map (M)">🗺</button>
+        <button class="hud-icon-btn" id="btn-open-wardrobe" title="3D Avatar Wardrobe (C)">🧥</button>
+        <button class="hud-icon-btn" id="btn-open-tome" title="Hold Book &amp; Open Portfolio Tome (2)">📖</button>
+        <button class="hud-icon-btn" id="btn-photo-mode" title="Photo Mode — Hide/Show HUD (H)">📷</button>
+        <button class="hud-icon-btn" id="btn-toggle-audio" title="Toggle Cozy Soundscape">🔊</button>
+        <button class="hud-icon-btn" id="btn-open-help" title="Controls &amp; Guide">❔</button>
+      </div>
+    </div>
+
+    <!-- Left RPG Quest & Mission Tracker -->
+    <div id="quest-tracker">
+      <div class="quest-header">
+        <div class="quest-title"><span class="quest-star">✦</span> Quests (<span id="quest-progress-count">0 / 6</span>)</div>
+        <button id="btn-tracker-journal" class="quest-journal-link" title="Open Full Quest Journal (J)">Journal (J)</button>
+      </div>
+      <ul id="quest-list" class="quest-list"></ul>
+    </div>
+
+    <!-- Center Interaction Prompt -->
+    <div id="interact-prompt" class="hidden">
+      <div class="interact-pill">
+        <span class="key-cap">E</span>
+        <span id="interact-label">Speak to Pip</span>
+      </div>
+    </div>
+
+    <!-- Fishing Minigame Banner -->
+    <div id="fishing-hud" class="hidden">
+      <div class="fishing-card">
+        <div class="fishing-title" id="fishing-title">🎣 Bobber drifting in Whispering Brook...</div>
+        <div class="fishing-bar-wrap">
+          <div class="fishing-zone"></div>
+          <div class="fishing-cursor" id="fishing-cursor"></div>
+        </div>
+        <div class="fishing-hint" id="fishing-hint">Wait for a splash, then Left-Click or press Space to reel in!</div>
+      </div>
+    </div>
+
+    <!-- Zone Arrival Cinematic Banner -->
+    <div id="zone-arrival-banner" class="hidden">
+      <div class="arrival-ornament">✦</div>
+      <div class="arrival-title" id="arrival-title">Grand Blacksmith Forge</div>
+      <div class="arrival-sub" id="arrival-sub">West District • Technical Skills &amp; Crafting</div>
+    </div>
+
+    <!-- Mission Complete / Level-Up Fanfare Banner -->
+    <div id="quest-complete-banner" class="hidden">
+      <div class="qc-eyebrow" id="qc-eyebrow">✦ MISSION COMPLETE ✦</div>
+      <div class="qc-title" id="qc-title">Grand Tour of Valoria</div>
+      <div class="qc-reward" id="qc-reward">+250 Gold • +200 XP</div>
+    </div>
+
+    <!-- Glider Indicator -->
+    <div id="glider-badge" class="hidden">✦ GLIDING — Steer with WASD • Space to Fold ✦</div>
+
+    <!-- Bottom-Center 8-Slot Tool Hotbar -->
+    <div id="hotbar">
+      <div class="hotbar-slots" id="hotbar-slots"></div>
+      <div class="hotbar-tip" id="hotbar-tip">Drag mouse to orbit • Press J for Quests • E to talk, pet animals or collect Flow Relics!</div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container"></div>
+  </div>
+
+  <!-- Photo Mode Exit Pill -->
+  <button id="photo-exit-pill" class="hidden">📷 Exit Photo Mode (H)</button>
+
+  <!-- Tish-Style NPC Dialogue HUD -->
+  <div id="dialogue-overlay" class="hidden">
+    <div class="dialogue-top-hint">Press <b>1–4</b> to pick • <b>Esc</b> to step back</div>
+    <div class="dialogue-container">
+      <div class="dialogue-header-row">
+        <div class="npc-nameplate">
+          <span class="npc-badge-icon" id="dlg-npc-icon">🐹</span>
+          <div>
+            <div class="npc-name" id="dlg-npc-name">Pip</div>
+            <div class="npc-role" id="dlg-npc-role">Mush-Hamster Plaza Greeter</div>
+          </div>
+        </div>
+        <div class="friendship-meter" title="Villager Friendship Level">
+          <span class="heart-icon">♥</span>
+          <div class="friendship-info">
+            <div class="friendship-label">Friendship Lv. <span id="dlg-friend-lvl">2</span></div>
+            <div class="friendship-bar"><div id="dlg-friend-fill" class="friendship-fill"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="dialogue-body">
+        <p id="dlg-text" class="dialogue-text"></p>
+      </div>
+      <div id="dlg-choices" class="dialogue-choices"></div>
+    </div>
+  </div>
+
+  <!-- Two-Page Open-Book Portfolio Tome HUD -->
+  <div id="tome-overlay" class="hidden">
+    <div class="tome-shell">
+      <div class="tome-top-ribbon">
+        <div class="tome-tabs" id="tome-tabs"></div>
+        <button id="tome-close-btn" class="tome-close-btn" title="Close Portfolio Tome (Esc)">✕ Close Tome</button>
+      </div>
+      <div class="tome-book">
+        <div class="tome-page tome-left" id="tome-left-page"></div>
+        <div class="tome-spine"></div>
+        <div class="tome-page tome-right" id="tome-right-page"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full RPG Quest & Mission Journal Modal (J) -->
+  <div id="quest-modal" class="palia-modal hidden">
+    <div class="parchment-window">
+      <div class="modal-header">
+        <h2>✦ Valoria Quest &amp; Mission Journal ✦</h2>
+        <button class="modal-close" data-close="quest-modal">✕</button>
+      </div>
+      <p class="modal-intro" id="quest-journal-summary">Complete quests across Valoria Village to earn Gold, Renown, and Architect Ranks!</p>
+      <div id="quest-journal-grid" class="quest-journal-grid"></div>
+    </div>
+  </div>
+
+  <!-- Valoria Parchment Fast-Travel Map Modal (M) -->
+  <div id="map-modal" class="palia-modal hidden">
+    <div class="parchment-window map-window">
+      <div class="modal-header">
+        <h2>✦ Live Map of Valoria Living Village ✦</h2>
+        <button class="modal-close" data-close="map-modal">✕</button>
+      </div>
+      <div class="map-body">
+        <div class="map-canvas-wrap">
+          <canvas id="map-canvas" width="660" height="460"></canvas>
+          <div class="map-legend">Click any glowing pin to <b>Fast Travel</b> • White arrow = You • Gold dots = 6 Villagers • Mint dots = 6 Wild Animals!</div>
+        </div>
+        <div class="map-sidebar" id="map-locations-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Jel's 3D Avatar Wardrobe Modal (C) -->
+  <div id="wardrobe-modal" class="palia-modal hidden">
+    <div class="parchment-window wardrobe-window">
+      <div class="modal-header">
+        <h2>✦ Jel's Tailor Wardrobe — Playable 3D Avatars ✦</h2>
+        <button class="modal-close" data-close="wardrobe-modal">✕</button>
+      </div>
+      <p class="modal-intro">Play as <b>Zinthyn the Ranger</b> (fully rigged Idle/Walk/Run) or swap live into any of your 7 rigged 3D characters:</p>
+      <div id="wardrobe-grid" class="wardrobe-grid"></div>
+      <div class="custom-upload-bar">
+        <label class="palia-btn-secondary upload-label">
+          ⬆ Upload Custom .GLB / .GLTF
+          <input type="file" id="custom-model-input" accept=".glb,.gltf" hidden />
+        </label>
+        <span class="upload-note">Drag &amp; drop any .glb/.gltf onto the game window to test live!</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls & Adventure Guide Modal -->
+  <div id="help-modal" class="palia-modal hidden">
+    <div class="parchment-window help-window">
+      <div class="modal-header">
+        <h2>✦ Valoria V5 Adventurer's Guide ✦</h2>
+        <button class="modal-close" data-close="help-modal">✕</button>
+      </div>
+      <div class="help-grid">
+        <div><b>WASD / Arrows</b><span>Walk smoothly across all 7 Valoria Village districts</span></div>
+        <div><b>Shift</b><span>Sprint (with dynamic camera FOV kick!)</span></div>
+        <div><b>Space / Double-Space</b><span>Jump / Unfurl 3D Palia Glider midair</span></div>
+        <div><b>Mouse Drag / Double-Click</b><span>Orbit camera / Toggle pointer lock</span></div>
+        <div><b>Scroll Wheel</b><span>Smooth zoom in / out</span></div>
+        <div><b>E or F</b><span>Speak to Villagers, Pet Wild Animals, or Collect Flow Relics!</span></div>
+        <div><b>J</b><span>Open Full RPG Quest &amp; Mission Journal</span></div>
+        <div><b>V</b><span>Cycle Weather: Sunny • Breeze • Rain • Snow • Aurora</span></div>
+        <div><b>Left Click</b><span>Use Tool (Fishing [3], Bugs [4], Mine Ore [5], Chop [6])</span></div>
+        <div><b>1 – 8</b><span>Tool Hotbar (2 = Hold Glowing Book, 8 = Flow Lantern)</span></div>
+        <div><b>C / M</b><span>3D Avatar Wardrobe / Live Fast-Travel Map</span></div>
+        <div><b>R / T / H</b><span>Tool Wheel / Emote Wheel / Photo Mode</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Radial Wheel (Tools R / Emotes T) -->
+  <div id="radial-overlay" class="hidden">
+    <div class="radial-wheel" id="radial-wheel">
+      <div class="radial-center" id="radial-center">Tools</div>
+    </div>
+  </div>
+
+  <!-- Drag & Drop Overlay -->
+  <div id="drop-overlay" class="hidden">
+    <div class="drop-box">
+      <div class="drop-icon">✦</div>
+      <h3>Drop your .GLB or .GLTF character model</h3>
+      <p>It will immediately spawn as your playable Valoria adventurer!</p>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "zinthyn-kilima-world",
+  "version": "6.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Zinthyn's Kilima Living World V6 HD — 4K PBR Realism, 4x MSAA + SMAA, Volumetric Sky & Full Rigged Cast",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
